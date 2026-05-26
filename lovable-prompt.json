@@ -1,0 +1,305 @@
+{
+  "task": "redesign_cms_interface",
+  "app_name": "Vera Deportes — Gestión de contenido",
+  "description": "Rediseño completo del CMS interno de Vera Deportes. Es una herramienta de gestión de contenido de una sola página (SPA) con sidebar fijo, topbar y 4 secciones: Configuración, Categorías, Marcas y Productos. Mantener toda la lógica JS existente pero elevar la calidad visual y de accesibilidad al nivel de una herramienta SaaS profesional.",
+
+  "design_system": {
+    "colors": {
+      "primary": "#0D2B6E",
+      "primary_hover": "#1A3D8F",
+      "accent": "#29B8D8",
+      "accent_light": "#E6F7FB",
+      "accent_mid": "#B3E8F4",
+      "accent_dark": "#1A8FAA",
+      "background": "#F4F7FC",
+      "surface": "#FFFFFF",
+      "surface2": "#F0F4FA",
+      "surface3": "#E5EAF4",
+      "border": "#D8E0EF",
+      "text": "#0D1B3E",
+      "text_muted": "#4A5A78",
+      "text_dim": "#7A8CAA",
+      "success": "#12A064",
+      "success_bg": "#E6F8F1",
+      "error": "#D9344A",
+      "error_bg": "#FEE8EC",
+      "warning": "#D97B14",
+      "warning_bg": "#FEF3E2"
+    },
+    "typography": {
+      "font_primary": "Plus Jakarta Sans",
+      "font_mono": "JetBrains Mono",
+      "base_size": "14px",
+      "min_functional_size": "12px",
+      "scale": {
+        "xs": "12px",
+        "sm": "13px",
+        "base": "14px",
+        "md": "15px",
+        "lg": "17px",
+        "xl": "22px",
+        "2xl": "28px"
+      }
+    },
+    "spacing": {
+      "radius_sm": "8px",
+      "radius": "10px",
+      "radius_lg": "16px",
+      "radius_xl": "20px"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "note": "Reemplazar TODOS los emojis usados como iconos funcionales por íconos SVG de Lucide. Los emojis solo se permiten en contenido de datos del usuario, NO en la UI del sistema."
+    }
+  },
+
+  "layout": {
+    "type": "sidebar_plus_main",
+    "sidebar_width_desktop": "260px",
+    "sidebar_width_collapsed": "64px",
+    "responsive": {
+      "mobile_breakpoint": "768px",
+      "tablet_breakpoint": "1024px",
+      "mobile_behavior": "sidebar se convierte en bottom navigation bar o drawer lateral con hamburger button",
+      "tablet_behavior": "sidebar collapsa a modo icono-only (64px) con tooltip al hover"
+    }
+  },
+
+  "components": {
+    "sidebar": {
+      "description": "Sidebar de navegación fijo con fondo navy",
+      "brand_section": {
+        "logo": "Logotipo 'VD' en un badge cuadrado redondeado con fondo cyan y texto navy, peso 700",
+        "title": "Vera Deportes",
+        "subtitle": "Gestión de contenido",
+        "agency_badge": {
+          "position": "mover al footer del sidebar",
+          "style": "texto pequeño 11px, opacidad 0.4, sin imagen prominente",
+          "content": "Powered by ASIN"
+        }
+      },
+      "navigation": {
+        "items": [
+          { "id": "config",  "label": "Configuración", "icon": "Settings",       "badge_type": "checkmark" },
+          { "id": "cats",    "label": "Categorías",     "icon": "LayoutGrid",     "badge_type": "count" },
+          { "id": "marcas",  "label": "Marcas",         "icon": "Tag",            "badge_type": "count" },
+          { "id": "prods",   "label": "Productos",      "icon": "ShoppingBag",    "badge_type": "count" }
+        ],
+        "accessibility": "Usar elementos <button> con role='menuitem', aria-current='page' en el activo, navegación por teclado con flechas",
+        "active_style": "fondo rgba(cyan, 0.18), borde izquierdo 3px solid cyan, label blanco, ícono con fondo cyan sólido"
+      },
+      "footer": {
+        "endpoint_field": {
+          "visible": false,
+          "description": "Ocultar la URL del Google Apps Script. Reemplazar con un indicador de estado de conexión: un dot verde/rojo con texto 'Conectado' o 'Sin conexión'. La URL solo editable en un modal de Configuración avanzada accesible con un ícono de llave/candado."
+        }
+      }
+    },
+
+    "topbar": {
+      "height": "64px",
+      "left": {
+        "title": "Título de la página activa, 17px, peso 700",
+        "subtitle": "Descripción de la página, 12px, text_muted"
+      },
+      "right": {
+        "unsaved_indicator": {
+          "show_when": "hay cambios sin guardar",
+          "style": "chip ámbar con ícono AlertCircle y texto 'Cambios sin guardar'",
+          "auto_hide_after_save": true
+        },
+        "save_button": {
+          "label_idle": "Guardar cambios",
+          "label_loading": "Guardando...",
+          "label_success": "Guardado",
+          "icon_idle": "Save",
+          "icon_loading": "spinner animado",
+          "icon_success": "CheckCircle",
+          "style": "background navy, color white, border-radius 10px, transición de estado suave de 300ms"
+        }
+      }
+    },
+
+    "page_header": {
+      "eyebrow": "badge de paso (ej: 'Paso 1 de 4') usando ícono SVG, no emoji",
+      "progress_bar": {
+        "show": true,
+        "description": "Barra de progreso lineal delgada (3px) debajo del eyebrow que indica el paso actual visualmente",
+        "style": "track gris claro, fill cyan, border-radius pill"
+      },
+      "h1": "28px, peso 700, color text",
+      "description": "13px, color text_muted, max-width 520px, line-height 1.6"
+    },
+
+    "cards": {
+      "style": "fondo blanco, borde 1px border, border-radius 16px, padding 22px 24px, sombra shadow_sm",
+      "header": {
+        "icon_container": "36x36px, border-radius 10px, fondo accent_light, ícono SVG Lucide de 18px en color accent_dark (NO emoji)",
+        "title": "14px, peso 700",
+        "subtitle": "11px, color text_muted"
+      }
+    },
+
+    "form_fields": {
+      "label": "12px, peso 700, uppercase, letter-spacing 0.7px, color text_muted",
+      "input": {
+        "background": "surface2",
+        "border": "1.5px solid border",
+        "border_radius": "10px",
+        "padding": "10px 12px",
+        "font_size": "13px",
+        "focus_border": "accent",
+        "focus_shadow": "0 0 0 3px rgba(cyan, 0.15)",
+        "placeholder_color": "text_dim"
+      },
+      "validation": {
+        "required_fields": "marcar con asterisco rojo al lado del label",
+        "error_state": "borde rojo, mensaje de error debajo del campo en 11px color error",
+        "validate_on": "blur y antes del submit"
+      },
+      "hint": "12px, color text_dim, line-height 1.5"
+    },
+
+    "toggle_switch": {
+      "track_off": "surface3 con borde border",
+      "track_on": "accent con borde accent_dark",
+      "thumb": "blanco, sombra suave",
+      "size": "40x22px",
+      "transition": "0.2s ease"
+    },
+
+    "accordion_items": {
+      "container": "fondo blanco, borde 1.5px border, border-radius 16px, sombra shadow_sm",
+      "hover": "borde accent_mid, sombra shadow",
+      "open": "borde accent, sombra 0 0 0 3px rgba(cyan,0.1)",
+      "header": {
+        "padding": "13px 16px",
+        "element_type": "button con aria-expanded y aria-controls",
+        "number_badge": "30x30px, border-radius 8px, fondo surface2, fuente JetBrains Mono 11px",
+        "number_badge_open": "fondo navy, color blanco",
+        "thumbnail": "38x38px, border-radius 9px, object-fit cover",
+        "thumbnail_placeholder": "ícono SVG Package o Image, NO emoji de zapatilla",
+        "delete_button": {
+          "icon": "Trash2 de Lucide, 16px",
+          "style": "ghost button, color text_dim hover:color error hover:background error_bg",
+          "confirmation": "mostrar popover de confirmación '¿Eliminar este ítem?' con botones Cancelar / Eliminar antes de ejecutar la acción"
+        },
+        "chevron": "ChevronDown de Lucide, transición rotate(180deg) cuando open"
+      },
+      "body": {
+        "background": "surface2",
+        "border_top": "1.5px solid border",
+        "padding": "18px 16px 16px"
+      },
+      "status_badges": {
+        "visible": { "bg": "success_bg", "color": "success", "border": "#9FE0C8", "icon": "CheckCircle 10px" },
+        "hidden":  { "bg": "surface3",   "color": "text_dim", "border": "border", "icon": "EyeOff 10px" },
+        "price":   { "bg": "warning_bg", "color": "warning",  "border": "#F9D49B" },
+        "featured":{ "bg": "accent_light","color": "accent_dark","border": "accent_mid", "icon": "Star 10px" }
+      }
+    },
+
+    "image_upload_zone": {
+      "style": "borde 1.5px dashed border, border-radius 10px, padding 14px, fondo blanco",
+      "hover": "borde accent, fondo accent_light",
+      "placeholder_icon": "ImagePlus de Lucide, 24px, color text_dim",
+      "accepted_formats": "JPG, PNG, WebP",
+      "max_size": "2 MB",
+      "preview": "mostrar thumbnail 54x54px con botón de reemplazo overlay al hover"
+    },
+
+    "add_button": {
+      "style": "ancho 100%, borde 1.5px dashed border, border-radius 16px, padding 13px",
+      "hover": "borde accent, color navy, fondo accent_light",
+      "icon": "Plus de Lucide",
+      "font": "13px, peso 600"
+    },
+
+    "info_banner": {
+      "style": "fondo accent_light, borde 1.5px accent_mid, border-radius 10px, padding 13px 16px",
+      "icon": "Info de Lucide, color accent_dark",
+      "text": "12px, color accent_dark, line-height 1.6"
+    },
+
+    "empty_state": {
+      "style": "text-align center, padding 48px 24px, fondo blanco, borde 1.5px dashed border, border-radius 16px",
+      "icon": "ícono SVG grande (48px) de Lucide relevante a la sección, color text_dim, opacidad 0.35",
+      "text": "13px, color text_muted"
+    }
+  },
+
+  "accessibility": {
+    "contrast_ratios": {
+      "text_on_white": "mínimo 4.5:1 (WCAG AA)",
+      "text_dim_fix": "cambiar #9AAAC4 → #7A8CAA para cumplir contraste",
+      "nav_labels_on_navy": "mínimo 4.5:1, ajustar opacidad de rgba(255,255,255,0.6) → 0.75"
+    },
+    "keyboard_navigation": "Tab entre ítems de nav, Enter/Space para expandir acordeones, Escape para cerrar",
+    "aria": {
+      "nav_items": "role='menuitem', aria-current='page' en activo",
+      "accordions": "aria-expanded, aria-controls en el trigger; role='region' en el body",
+      "toggles": "aria-checked, aria-label descriptivo",
+      "delete_buttons": "aria-label='Eliminar [nombre del ítem]'"
+    },
+    "focus_visible": "outline 2px solid accent, offset 2px, visible solo con teclado"
+  },
+
+  "interactions": {
+    "page_transitions": "fadeUp 200ms ease — mantener igual",
+    "accordion_animation": "height transition con max-height 0 → auto usando CSS grid trick, 200ms ease",
+    "save_flow": {
+      "1": "validar todos los campos requeridos, marcar errores",
+      "2": "si hay errores, navegar al primer paso con error y hacer scroll al campo",
+      "3": "si es válido, mostrar loading en botón",
+      "4": "éxito: cambiar ícono a CheckCircle por 2.5s, luego volver a Save",
+      "5": "limpiar indicador de 'cambios sin guardar'"
+    },
+    "unsaved_changes": "detectar cualquier input/change event y activar el chip ámbar de alerta en topbar",
+    "delete_confirmation": "popover inline pequeño (no modal completo) con dos botones: Cancelar (ghost) y Eliminar (destructive red)"
+  },
+
+  "responsive_design": {
+    "desktop": {
+      "min_width": "1024px",
+      "sidebar": "260px fijo, visible siempre"
+    },
+    "tablet": {
+      "range": "768px - 1023px",
+      "sidebar": "colapsado a 64px, solo iconos con tooltip al hover, expandible con botón",
+      "content_padding": "reducir a 20px 20px"
+    },
+    "mobile": {
+      "max_width": "767px",
+      "sidebar": "oculto, reemplazado por bottom navigation bar con los 4 items",
+      "topbar": "altura 56px, título y botón guardar compactos",
+      "content_padding": "16px",
+      "cards": "padding 16px",
+      "form_grids": "c2 y c3 colapsan a columna única",
+      "accordion_badges": "ocultar badges de precio en mobile para evitar overflow"
+    }
+  },
+
+  "what_to_preserve": [
+    "Toda la lógica JavaScript existente (guardar, renderCats, renderMarcas, renderProds, addCat, etc.)",
+    "La estructura de datos (catsData, marcasData, prodsData)",
+    "La integración con Google Apps Script via fetch POST",
+    "El sistema de 4 páginas con navegación sin recarga",
+    "El campo de logo ASIN embebido en base64",
+    "La funcionalidad de carga de imágenes como base64",
+    "Los campos de formulario con sus IDs (c-nombre, c-email, c-wa, etc.)"
+  ],
+
+  "what_to_remove": [
+    "Todos los emojis usados como iconos de UI (reemplazar por Lucide SVG)",
+    "El campo gasUrl visible en el sidebar (ocultar en modal de configuración avanzada)",
+    "El card de ASIN prominente en la parte superior del sidebar",
+    "Los divs con onclick usados como botones de navegación"
+  ],
+
+  "tech_stack": {
+    "framework": "React con Vite (por defecto de Lovable)",
+    "icons": "lucide-react",
+    "styling": "Tailwind CSS con CSS custom properties para la paleta de colores existente",
+    "fonts": "Google Fonts: Plus Jakarta Sans + JetBrains Mono"
+  }
+}
